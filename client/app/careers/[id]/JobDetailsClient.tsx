@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
     MdLocationOn,
@@ -17,6 +17,7 @@ import {
 } from 'react-icons/md';
 import { motion } from 'framer-motion';
 import Newsletter from '../../components/Newsletter';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import { JobListing } from '../../types';
 
 interface JobDetailsClientProps {
@@ -59,6 +60,14 @@ const JobDetailsClient: React.FC<JobDetailsClientProps> = ({ job }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState<string>('');
+
+    // Use state for "posted ago" to avoid hydration mismatch
+    const [postedAgo, setPostedAgo] = useState<string>('');
+
+    useEffect(() => {
+        // Calculate "posted ago" on client side only to avoid hydration issues
+        setPostedAgo(getPostedAgo(job.postedDate));
+    }, [job.postedDate]);
 
     const handleInputChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -158,21 +167,24 @@ const JobDetailsClient: React.FC<JobDetailsClientProps> = ({ job }) => {
     return (
         <div className="min-h-screen bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 py-8">
-                {/* Header with Back Button */}
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={animationVariants}
-                    className="mb-6"
-                >
+                {/* Navigation Bar with Breadcrumbs and Back Button */}
+                <div className="flex items-center justify-between mb-6">
+                    <Breadcrumbs
+                        items={[
+                            { label: 'Home', href: '/' },
+                            { label: 'Careers', href: '/careers' },
+                            { label: job.position },
+                        ]}
+                        className="mb-0"
+                    />
                     <button
-                        onClick={() => router.push('/careers')}
-                        className="flex items-center gap-2 text-primary hover:text-secondary transition-colors mb-4"
+                        onClick={() => router.back()}
+                        className="flex items-center gap-2 text-primary hover:text-secondary transition-colors text-sm font-medium"
                     >
-                        <MdArrowBack className="text-xl" />
-                        <span>Back to Careers</span>
+                        <MdArrowBack className="text-lg" />
+                        <span>Back</span>
                     </button>
-                </motion.div>
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Left Column - Job Details */}
@@ -216,7 +228,7 @@ const JobDetailsClient: React.FC<JobDetailsClientProps> = ({ job }) => {
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-700">
                                         <MdCalendarToday className="text-primary text-xl" />
-                                        <span>Posted {getPostedAgo(job.postedDate)}</span>
+                                        <span>Posted {postedAgo || 'recently'}</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-700">
                                         <MdPeople className="text-primary text-xl" />
@@ -432,8 +444,8 @@ const JobDetailsClient: React.FC<JobDetailsClientProps> = ({ job }) => {
                 <div className="mt-12">
                     <Newsletter />
                 </div>
-            </div>
-        </div>
+            </div >
+        </div >
     );
 };
 

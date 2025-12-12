@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { getStrapiCollection, getStrapiURL } from '@/lib/strapi';
+import { getStrapiCollection, getImageUrl } from '@/lib/strapi';
 import { ProductCardProps } from '../types';
 import ProductsPage from './ProductsPage';
 
@@ -69,7 +69,7 @@ export default function Page() {
                     const transformedProducts = productsResponse.data.map((item: StrapiProduct) => {
                         // Transform images array from Strapi
                         const images = item.images && item.images.length > 0
-                            ? item.images.map(img => `${getStrapiURL()}${img.url}`)
+                            ? item.images.map(img => getImageUrl(img.url))
                             : ['/assets/product.png'];
 
                         // Use slug if available, otherwise fall back to documentId
@@ -95,7 +95,7 @@ export default function Page() {
                     const transformedPartners = partnersResponse.data.map((item: StrapiBusinessPartner & { id: number }) => ({
                         id: item.id?.toString() || '',
                         name: item.name || 'Unknown Partner',
-                        logo: item.logo?.url ? `${getStrapiURL()}${item.logo.url}` : '/assets/partners/placeholder.png',
+                        logo: getImageUrl(item.logo?.url) || '/assets/partners/placeholder.png',
                     }));
                     setPartners(transformedPartners);
                 }

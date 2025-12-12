@@ -438,7 +438,7 @@ export interface ApiAboutZyreAboutZyre extends Struct.SingleTypeSchema {
     singularName: 'about-zyre';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     about: Schema.Attribute.Text;

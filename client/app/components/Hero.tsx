@@ -5,11 +5,7 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const homeLinks = [
-  { label: 'Mission', href: '#mission' },
-  { label: 'Vision', href: '#vision' },
-  { label: 'History', href: '#history' },
-];
+
 
 const defaultSlides = [
   {
@@ -100,21 +96,7 @@ const HeroPage = ({ slides: propSlides }: HeroPageProps) => {
 
   return (
     <div className=" h-screen w-full flex flex-col bg-white overflow-hidden">
-      {/* Top quick nav */}
-      <div className="w-full bg-primary py-3 px-6">
-        <ul className="flex flex-wrap gap-4 text-white text-sm md:text-base">
-          {homeLinks.map((link, index) => (
-            <li key={index} className="hover:underline transition">
-              <Link
-                href={link.href}
-                onClick={(e) => handleSmoothScroll(e, link.href)}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+
 
       {/* Hero Section */}
       <div className="relative flex-1 w-full">
@@ -156,7 +138,7 @@ const HeroPage = ({ slides: propSlides }: HeroPageProps) => {
             {slides[currentIndex].description}
           </motion.p>
           <motion.button
-            className="mt-4 px-5 py-2 bg-primary hover:bg-[var(--color-blue-900)] transition rounded text-white text-sm md:text-lg"
+            className="mt-4 px-5 py-2 bg-zyre-red hover:bg-red-700 transition rounded text-white text-sm md:text-lg"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.9 }}

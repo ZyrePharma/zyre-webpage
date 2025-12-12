@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { FaHeart, FaShare, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaHeart, FaShare, FaEnvelope, FaPhone, FaMapMarkerAlt, FaArrowLeft } from 'react-icons/fa';
 import Newsletter from '../../components/Newsletter';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import type { Product } from './page';
 
 interface ProductDetailClientProps {
@@ -13,6 +15,7 @@ interface ProductDetailClientProps {
 }
 
 const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) => {
+    const router = useRouter();
     const [activeImage, setActiveImage] = useState(0);
     const [isTableOpen, setIsTableOpen] = useState(false);
 
@@ -23,57 +26,27 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
 
     return (
         <div className="min-h-screen bg-white">
-            {/* Header Navigation */}
-            <div className="bg-white border-b border-gray-200 px-6 py-4">
-                <div className="flex justify-between items-center">
-                    <div className="flex space-x-6">
-                        <Link href="/" className="text-gray-600 hover:text-primary">
-                            Home
-                        </Link>
-                        <Link href="/products" className="text-gray-600 hover:text-primary">
-                            Products
-                        </Link>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                        <Link
-                            href="/products"
-                            className="text-gray-600 hover:text-primary flex items-center space-x-2"
-                        >
-                            <svg
-                                className="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                                />
-                            </svg>
-                            <span>Back to Products</span>
-                        </Link>
-                        <button className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors">
-                            ENQUIRE
-                        </button>
-                    </div>
-                </div>
-            </div>
+
 
             {/* Breadcrumb Navigation */}
             <div className="max-w-7xl mx-auto px-6 py-4">
-                <nav className="flex items-center space-x-2 text-sm text-gray-600">
-                    <Link href="/" className="hover:text-primary">
-                        Home
-                    </Link>
-                    <span>/</span>
-                    <Link href="/products" className="hover:text-primary">
-                        Products
-                    </Link>
-                    <span>/</span>
-                    <span className="text-gray-800 font-medium">{product.name}</span>
-                </nav>
+                <div className="flex items-center justify-between">
+                    <Breadcrumbs
+                        items={[
+                            { label: 'Home', href: '/' },
+                            { label: 'Products', href: '/products' },
+                            { label: product.name },
+                        ]}
+                        className="mb-0"
+                    />
+                    <button
+                        onClick={() => router.back()}
+                        className="flex items-center gap-2 text-primary hover:text-secondary transition-colors text-sm font-medium"
+                    >
+                        <FaArrowLeft className="text-sm" />
+                        <span>Back</span>
+                    </button>
+                </div>
             </div>
 
             <div className="max-w-7xl mx-auto px-6 py-8">
@@ -328,6 +301,66 @@ const ProductDetailClient: React.FC<ProductDetailClientProps> = ({ product }) =>
                         )}
                     </div>
                 </div>
+
+                {/* Related Products Section */}
+                {product.relatedProducts && product.relatedProducts.length > 0 && (
+                    <div className="mt-16 border-t border-gray-200 pt-12">
+                        <h2 className="text-3xl font-bold text-gray-800 mb-8">Related Products</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            {product.relatedProducts.map((relatedProduct) => (
+                                <Link key={relatedProduct.id} href={`/products/${relatedProduct.id}`}>
+                                    <div className="w-full h-[450px] shadow-xl bg-gradient-to-br from-gray-50 to-white flex flex-col rounded-3xl overflow-hidden cursor-pointer hover:shadow-2xl transition-all duration-300 border border-gray-200">
+                                        {/* Image Section */}
+                                        <div className="relative w-full h-64 bg-white overflow-hidden group flex-shrink-0">
+                                            <Image
+                                                src={relatedProduct.images[0]}
+                                                alt={relatedProduct.name}
+                                                fill
+                                                className="object-contain p-4"
+                                                sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                            />
+                                        </div>
+
+                                        {/* Content Section */}
+                                        <div className="w-full flex flex-col px-5 py-4 space-y-2 flex-grow">
+                                            <div className="flex flex-col space-y-1 min-h-0">
+                                                {/* Product Name and Category Badge */}
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <h3 className="text-lg font-extrabold uppercase text-[#1a202c] tracking-tight line-clamp-2 flex-1">
+                                                        {relatedProduct.name}
+                                                    </h3>
+                                                    <span className="text-[10px] text-white bg-emerald-500 px-2.5 py-1 rounded-full font-medium shadow-sm whitespace-nowrap flex-shrink-0">
+                                                        {relatedProduct.category}
+                                                    </span>
+                                                </div>
+
+                                                {/* Generic Name */}
+                                                <span className="text-sm uppercase text-[var(--color-zyre-red)] font-extrabold tracking-wide line-clamp-1">
+                                                    {relatedProduct.genericName}
+                                                </span>
+                                            </div>
+
+                                            {/* Size Section */}
+                                            <div className="flex items-center justify-start pt-2 border-t border-gray-200">
+                                                <span className="text-sm text-gray-700 font-medium line-clamp-1">{relatedProduct.size}</span>
+                                            </div>
+
+                                            {/* Button */}
+                                            <div className="pt-2 mt-auto">
+                                                <button className="w-full text-white bg-primary text-sm font-semibold px-6 py-3 rounded-full hover:bg-[#2c5f99] transition-colors shadow-md flex items-center justify-center gap-2">
+                                                    Learn More
+                                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {/* Newsletter Section */}
                 <div className="mt-20">

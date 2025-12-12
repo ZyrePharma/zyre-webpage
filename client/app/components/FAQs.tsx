@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface FAQ {
@@ -16,61 +16,53 @@ interface FAQsPageProps {
 const FAQsPage: React.FC<FAQsPageProps> = ({ faqs }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  // Split FAQs into two arrays for the two columns
-  const leftColumnFaqs = faqs.filter((_, index) => index % 2 === 0);
-  const rightColumnFaqs = faqs.filter((_, index) => index % 2 === 1);
+  // Split FAQs into two arrays for the two columns - memoized to prevent re-renders
+  const leftColumnFaqs = useMemo(() => faqs.filter((_, index) => index % 2 === 0), [faqs]);
+  const rightColumnFaqs = useMemo(() => faqs.filter((_, index) => index % 2 === 1), [faqs]);
 
   const toggleFaq = (id: number): void => {
     setOpenFaq(openFaq === id ? null : id);
   };
 
-  // Enhanced FAQ Item component with gentler Framer Motion animations
+  // Enhanced FAQ Item component with plus icon design
   const FaqItem: React.FC<{ faq: FAQ }> = ({ faq }) => {
     const isOpen = openFaq === faq.id;
 
     return (
       <motion.div
-        className="border border-gray-200 rounded-lg bg-white overflow-hidden shadow-sm mb-6 hover:shadow-md"
-        initial={{ opacity: 0.9 }}
-        animate={{ opacity: 1 }}
+        className="relative border border-gray-200 rounded-xl bg-white shadow-sm mb-4 hover:shadow-md"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
+        style={{ zIndex: isOpen ? 50 : 1 }}
       >
         <motion.button
           onClick={() => toggleFaq(faq.id)}
-          className={`container px-4 py-4 text-left flex justify-between items-center ${isOpen ? 'bg-gray-50' : 'hover:bg-gray-50'
-            }`}
+          className="relative w-full px-5 py-4 text-left flex justify-between items-center group hover:bg-gray-50 transition-colors duration-200 rounded-xl z-10 bg-white"
           aria-expanded={isOpen}
           aria-controls={`faq-content-${faq.id}`}
-          whileHover={{ backgroundColor: 'rgba(0,0,0,0.02)' }}
-          transition={{ duration: 0.3 }}
         >
-          <span className="text-primary font-medium text-sm md:text-base pr-4">
+          <span className="text-gray-700 font-normal text-sm md:text-base pr-4">
             {faq.question}
           </span>
           <motion.div
-            className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${isOpen ? 'bg-primary' : 'bg-gray-200'
-              }`}
-            animate={{
-              backgroundColor: isOpen
-                ? 'var(--color-primary, #3b82f6)'
-                : '#e5e7eb',
-            }}
-            transition={{ duration: 0.4 }}
+            className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center bg-[#00395c] transition-colors duration-300"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
           >
             <motion.svg
-              className={`w-4 h-4 ${isOpen ? 'text-white' : 'text-gray-600'}`}
+              className="w-4 h-4 text-white"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              animate={{ rotate: isOpen ? 180 : 0 }}
-              transition={{ duration: 0.4, type: 'tween', ease: 'easeInOut' }}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              animate={{ rotate: isOpen ? 45 : 0 }}
+              transition={{ duration: 0.3, type: 'spring', stiffness: 200 }}
             >
-              <path
-                d="M19 9l-7 7-7-7"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
             </motion.svg>
           </motion.div>
         </motion.button>
@@ -79,15 +71,16 @@ const FAQsPage: React.FC<FAQsPageProps> = ({ faqs }) => {
           {isOpen && (
             <motion.div
               id={`faq-content-${faq.id}`}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-xl shadow-lg mt-1 z-40"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{
-                height: { duration: 0.4, ease: 'easeInOut' },
-                opacity: { duration: 0.3 },
+                duration: 0.3,
+                ease: 'easeInOut',
               }}
             >
-              <div className="px-4 py-4 bg-gray-50 text-sm md:text-base text-gray-700">
+              <div className="px-5 py-4 text-sm md:text-base text-gray-600 leading-relaxed">
                 {faq.answer}
               </div>
             </motion.div>
@@ -98,24 +91,24 @@ const FAQsPage: React.FC<FAQsPageProps> = ({ faqs }) => {
   };
 
   return (
-    <div className="min-h-screen w-full py-12 px-4 bg-white">
+    <div className="min-h-screen w-full py-16 px-4 bg-gray-50">
       <motion.h1
-        className="text-3xl md:text-4xl font-bold text-center text-primary mb-12"
-        initial={{ opacity: 0.8, y: -10 }}
+        className="text-3xl md:text-4xl font-semibold text-center text-gray-800 mb-12"
+        initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
         Frequently Asked Questions
       </motion.h1>
 
-      <div className="max-w-[80%] mx-auto">
-        <div className="flex flex-col md:flex-row md:gap-8">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left Column */}
           <motion.div
-            className="w-full md:w-1/2 space-y-2"
-            initial={{ opacity: 0.9 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            className="space-y-0"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
             {leftColumnFaqs.map((faq) => (
               <FaqItem key={faq.id} faq={faq} />
@@ -124,10 +117,10 @@ const FAQsPage: React.FC<FAQsPageProps> = ({ faqs }) => {
 
           {/* Right Column */}
           <motion.div
-            className="w-full md:w-1/2 space-y-2 mt-6 md:mt-0"
-            initial={{ opacity: 0.9 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            className="space-y-0"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
             {rightColumnFaqs.map((faq) => (
               <FaqItem key={faq.id} faq={faq} />

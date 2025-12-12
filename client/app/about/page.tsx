@@ -1,5 +1,5 @@
 import React from 'react';
-import { strapiFetch, getStrapiCollection, getStrapiURL } from '../../lib/strapi';
+import { strapiFetch, getStrapiCollection, getImageUrl } from '../../lib/strapi';
 import AboutPageClient from './AboutPageClient';
 
 interface SisterCompany {
@@ -76,7 +76,7 @@ const AboutPage = async () => {
         description: company.description || '',
         specialties: [], // You can add a specialties field to Strapi schema if needed
         ...(company.website && { website: company.website }),
-        ...(company.logo?.url && { logo: `${getStrapiURL()}${company.logo.url}` }),
+        ...(company.logo?.url && { logo: getImageUrl(company.logo.url) }),
       }));
     }
   } catch (error) {

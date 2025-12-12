@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getStrapiCollection, getStrapiURL } from '../../../lib/strapi';
+import { getStrapiCollection, getImageUrl } from '../../../lib/strapi';
 import ProductDetailClient from './ProductDetailClient';
 
 // Strapi component interfaces
@@ -58,6 +58,16 @@ export interface Product {
         contact: string;
         logo?: string | undefined;
     };
+    relatedProducts?: Array<{
+        id: string;
+        name: string;
+        genericName: string;
+        category: string;
+        size: string;
+        images: string[];
+        fdaId: string;
+        price?: number;
+    }>;
 }
 
 export default async function ProductDetailPage({
@@ -100,7 +110,7 @@ export default async function ProductDetailPage({
 
         // Transform images array from Strapi
         const images = item.images && item.images.length > 0
-            ? item.images.map(img => `${getStrapiURL()}${img.url}`)
+            ? item.images.map(img => getImageUrl(img.url))
             : ['/assets/product.png'];
 
         // Sort product details by order if available
@@ -119,10 +129,38 @@ export default async function ProductDetailPage({
             address: item.Distributor.address || 'N/A',
             email: item.Distributor.email || 'N/A',
             contact: item.Distributor.contact || 'N/A',
-            logo: item.Distributor.logo?.url
-                ? `${getStrapiURL()}${item.Distributor.logo.url}`
-                : undefined
+            logo: getImageUrl(item.Distributor.logo?.url)
         } : undefined;
+
+        // Fetch related products from the same category
+        const relatedProductsResponse = await getStrapiCollection<StrapiProduct>('products', {
+            filters: {
+                category: {
+                    $eq: item.category
+                },
+                documentId: {
+                    $ne: item.documentId // Exclude current product
+                }
+            },
+            populate: 'images',
+            pagination: {
+                limit: 3
+            }
+        });
+
+        // Transform related products
+        const relatedProducts = relatedProductsResponse?.data?.map(relatedItem => ({
+            id: relatedItem.slug || relatedItem.documentId,
+            name: relatedItem.brandName || 'Unknown Product',
+            genericName: relatedItem.genericName || '',
+            category: relatedItem.category || 'Uncategorized',
+            size: relatedItem.size || 'N/A',
+            images: relatedItem.images && relatedItem.images.length > 0
+                ? relatedItem.images.map(img => getImageUrl(img.url))
+                : ['/assets/product.png'],
+            fdaId: relatedItem.fdaId || 'N/A',
+            ...(relatedItem.price !== undefined && { price: relatedItem.price })
+        })) || [];
 
         // Transform product data
         const product: Product = {
@@ -135,7 +173,8 @@ export default async function ProductDetailPage({
             fdaId: item.fdaId || 'N/A',
             ...(item.price !== undefined && { price: item.price }),
             productDetails,
-            ...(distributor && { distributor })
+            ...(distributor && { distributor }),
+            relatedProducts
         };
 
         return <ProductDetailClient product={product} />;

@@ -72,6 +72,24 @@ export function getStrapiURL(): string {
         "http://localhost:1337";
 }
 
+/**
+ * Get the full URL for an image, handling both local and external URLs
+ * @param url - The image URL from Strapi (can be relative or absolute)
+ * @returns Full image URL
+ */
+export function getImageUrl(url: string | undefined | null): string {
+    if (!url) return '';
+
+    // If already an absolute URL (http://, https://, //), return as-is
+    if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('//')) {
+        return url;
+    }
+
+    // Otherwise, it's a relative URL - prepend Strapi base URL
+    return `${getStrapiURL()}${url}`;
+}
+
+
 
 
 

@@ -9,7 +9,7 @@ interface ContactWithMapProps {
 
 const ContactWithMap = ({ offices }: ContactWithMapProps) => {
     return (
-        <div className="min-h-screen w-full bg-white py-12 px-4 md:px-12">
+        <div id="contact" className="min-h-screen w-full bg-white py-12 px-4 md:px-12">
             <div className="max-w-7xl mx-auto">
                 {/* Heading */}
                 <motion.h1

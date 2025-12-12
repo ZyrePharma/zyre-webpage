@@ -12,6 +12,11 @@ interface TimelineEvent {
   y: number;
   xMobile?: number;
   yMobile?: number;
+  // Separate description positions (defaults to x/y if not provided)
+  descX?: number;
+  descY?: number;
+  descXMobile?: number;
+  descYMobile?: number;
 }
 
 interface CompanyTimelineProps {
@@ -23,65 +28,94 @@ const timelineEvents: TimelineEvent[] = [
   {
     id: 1,
     year: '2003',
-    description: 'Started business...',
-    x: 4,
+    description: 'Started business as Zyre Pharmaceutical Supply with coverage of entire Region 5(Bicol) in the Philippines.',
+    x: 7,
     y: 8,
-    xMobile: 10,
-    yMobile: 10,
+    xMobile: 30,
+    yMobile: 8,
+    // Description positions (adjust these to move descriptions independently)
+    descX: 10,
+    descY: 8,
+    descXMobile: 30,
+    descYMobile: 8,
   },
   {
     id: 2,
     year: '2006',
-    description: 'Collaboration with Panpharma...',
-    x: 8,
-    y: 35,
-    xMobile: 25,
+    description: 'Collaboration with Panpharma-Meinz Pharmaceutical Corporation for exclusive product distribution in Region 5 (Bicol), Philippines.',
+    x: 12,
+    y: 25,
+    xMobile: 30,
     yMobile: 22,
+    descX: 10,
+    descY: 25,
+    descXMobile: 30,
+    descYMobile: 22,
   },
   {
     id: 3,
     year: '2008',
-    description: 'Collaboration with Clinibay...',
+    description: 'Collaboration with Clinbaxy Internation Inc. and Ambicaa International Corporation.',
     x: 40,
-    y: 42,
-    xMobile: 40,
-    yMobile: 34,
+    y: 32,
+    xMobile: 30,
+    yMobile: 36,
+    descX: 38,
+    descY: 32,
+    descXMobile: 30,
+    descYMobile: 36,
   },
   {
     id: 4,
     year: '2009',
-    description: 'Business collaboration with Korean...',
+    description: 'Business collaboration with Korean Manufacturer Myungmoon Pharma Co. Ltd.',
     x: 60,
-    y: 45,
-    xMobile: 55,
-    yMobile: 46,
+    y: 38,
+    xMobile: 30,
+    yMobile: 50,
+    descX: 65,
+    descY: 30,
+    descXMobile: 30,
+    descYMobile: 50,
   },
   {
     id: 5,
     year: '2013',
-    description: 'Launched the Ziphanol...',
+    description: 'Launched the Ziphanol in the Philippine market',
     x: 76,
-    y: 53,
-    xMobile: 70,
-    yMobile: 58,
+    y: 55,
+    xMobile: 30,
+    yMobile: 64,
+    descX: 78,
+    descY: 45,
+    descXMobile: 30,
+    descYMobile: 64,
   },
   {
     id: 6,
     year: '2015',
-    description: 'Relocated corporate office...',
+    description: 'Relocated corporate office to a constructed four-story corporate edific named ZPC Buillding. Established Branch office at Makati City. Established Nationwide Marketing',
     x: 82,
-    y: 72,
-    xMobile: 85,
-    yMobile: 70,
+    y: 70,
+    xMobile: 30,
+    yMobile: 78,
+    descX: 82,
+    descY: 60,
+    descXMobile: 30,
+    descYMobile: 78,
   },
   {
     id: 7,
     year: '2023',
     description: 'Launched ZICARD and ZEVAS.',
-    x: 68,
-    y: 96,
-    xMobile: 50,
-    yMobile: 85,
+    x: 58,
+    y: 80,
+    xMobile: 30,
+    yMobile: 92,
+    descX: 55,
+    descY: 68,
+    descXMobile: 30,
+    descYMobile: 92,
   },
 ];
 
@@ -154,12 +188,12 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
   return (
     <div
       ref={containerRef}
-      className="relative w-full min-h-[120vh] md:min-h-[140vh] bg-white py-12 md:py-16 px-4 md:px-8 pb-32 md:pb-40"
+      className="relative w-full min-h-[120vh] md:min-h-[140vh] bg-white pt-2 md:pt-4 pb-6 md:pb-8 px-4 md:px-8 pb-32 md:pb-40"
       id="mission"
     >
-      {/* Hand Image */}
+      {/* Hand Image - Desktop Only */}
       <motion.div
-        className="absolute top-[80px] md:top-[120px] left-4 md:left-4 w-[100px] md:w-[120px] z-10"
+        className="hidden md:block absolute top-[40px] md:top-[60px] left-0 w-[100px] md:w-[120px] z-10"
         variants={handVariants}
         initial="hidden"
         whileInView="visible"
@@ -172,14 +206,14 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
           width={120}
           height={120}
           className="object-contain w-full h-auto"
-          sizes="(max-width: 640px) 100px, 120px"
-          priority
+          sizes="120px"
         />
       </motion.div>
 
+
       {/* Mobile SVG */}
       <svg
-        className="absolute top-[180px] left-0 w-full h-[calc(100%-220px)] min-h-[600px] z-0 block md:hidden"
+        className="absolute top-[120px] left-0 w-full h-[calc(100%-160px)] min-h-[600px] z-0 block md:hidden"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
@@ -213,7 +247,7 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
 
       {/* Desktop SVG */}
       <svg
-        className="absolute top-[180px] md:top-[220px] left-0 w-full h-[calc(100%-220px)] min-h-[700px] z-0 hidden md:block"
+        className="absolute top-[140px] md:top-[160px] left-0 w-full h-[calc(100%-180px)] min-h-[700px] z-0 hidden md:block"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
@@ -247,28 +281,29 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
 
       {/* Mission */}
       <motion.div
-        className="absolute top-[80px] md:top-[110px] right-4 md:right-20 z-10 flex flex-col items-end max-w-[calc(100%-2rem)] md:max-w-2xl"
+        className="absolute top-[40px] md:top-[50px] left-4 right-4 md:left-auto md:right-8 lg:right-20 z-10 flex flex-col items-center md:items-end max-w-full md:max-w-xl lg:max-w-2xl"
         variants={fadeIn}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 1, delay: 0.2 }}
       >
+        {/* Pill Image - Desktop Only */}
         <motion.div
           variants={bounceVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
-          className="hidden md:block"
+          className="hidden lg:block"
         >
           <Image src="/assets/pill1.png" alt="pill1" width={160} height={160} />
         </motion.div>
-        <div className="text-end max-w-xs md:max-w-2xl mt-4 md:mt-6">
-          <h4 className="text-2xl md:text-3xl font-bold">
+        <div className="text-center md:text-right w-full px-2 md:px-0">
+          <h4 className="text-xl sm:text-2xl md:text-3xl font-bold">
             <span className="text-primary">OUR </span>
             <span className="text-[var(--color-zyre-red)]">MISSION</span>
           </h4>
-          <p className="text-primary text-sm md:text-base mt-4">{mission}</p>
+          <p className="text-gray-700 text-xs sm:text-sm md:text-base mt-3 md:mt-4 leading-relaxed">{mission}</p>
         </div>
       </motion.div>
 
@@ -282,10 +317,11 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
       {timelineEvents.map((event, index) => (
         <motion.div
           key={event.id}
-          className="absolute z-10 hidden md:block"
+          className="absolute z-20 hidden md:block"
           style={{
-            left: `clamp(5%, ${event.x}%, 95%)`,
-            top: `calc(180px + ${event.y}% - 4%)`,
+            left: `clamp(5%, ${event.descX ?? event.x}%, 95%)`,
+            top: `calc(140px + ${event.descY ?? event.y}% - 2%)`,
+            transform: 'translate(-50%, -50%)',
           }}
           variants={fadeIn}
           initial="hidden"
@@ -296,13 +332,15 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
           onMouseLeave={() => setIsHovered(null)}
         >
           <motion.div
-            className="flex flex-col items-center text-center max-w-[200px] p-2 transition-all duration-300"
+            className="rounded-lg p-3 max-w-[280px] transition-all duration-300"
             animate={isHovered === event.id ? { scale: 1.05 } : { scale: 1 }}
           >
-            <span className="text-sm font-bold text-white px-3 py-1 rounded-xl bg-primary mb-2">
-              {event.year}
-            </span>
-            <p className="text-sm text-primary whitespace-pre-line">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-xs font-bold text-white px-2.5 py-0.5 rounded-xl bg-primary">
+                {event.year}
+              </span>
+            </div>
+            <p className="text-xs text-gray-700 leading-relaxed shadow-none">
               {event.description}
             </p>
           </motion.div>
@@ -313,10 +351,11 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
       {timelineEvents.map((event, index) => (
         <motion.div
           key={`mobile-${event.id}`}
-          className="absolute z-10 block md:hidden"
+          className="absolute z-20 block md:hidden"
           style={{
-            left: `clamp(5%, ${event.xMobile || event.x}%, 95%)`,
-            top: `calc(180px + ${(event.yMobile || event.y)}% - 4%)`,
+            left: `clamp(5%, ${event.descXMobile ?? event.xMobile ?? event.x}%, 95%)`,
+            top: `calc(120px + ${event.descYMobile ?? event.yMobile ?? event.y}% - 2%)`,
+            transform: 'translate(-50%, -50%)',
           }}
           variants={fadeIn}
           initial="hidden"
@@ -325,13 +364,15 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
           transition={{ duration: 0.5, delay: 0.1 * index }}
         >
           <motion.div
-            className="flex flex-col items-center text-center max-w-[120px] p-1"
+            className="rounded-lg p-2 max-w-[160px]"
             whileTap={{ scale: 1.05 }}
           >
-            <span className="text-xs font-bold text-white px-2 py-1 rounded-xl bg-primary mb-1">
-              {event.year}
-            </span>
-            <p className="text-xs text-primary whitespace-pre-line">
+            <div className="flex items-center gap-1.5 mb-1">
+              <span className="text-[10px] font-bold text-white px-2 py-0.5 rounded-xl bg-primary">
+                {event.year}
+              </span>
+            </div>
+            <p className="text-[10px] text-gray-700 leading-relaxed shadow-none">
               {event.description}
             </p>
           </motion.div>
@@ -346,33 +387,34 @@ const CompanyTimeline: React.FC<CompanyTimelineProps> = ({ mission, vision }) =>
 
       {/* Vision Content */}
       <motion.div
-        className="absolute bottom-8 md:bottom-12 left-4 md:left-20 z-20 flex flex-col items-start max-w-[calc(100%-2rem)] md:max-w-2xl"
+        className="absolute bottom-8 md:bottom-12 left-4 right-4 md:left-8 lg:left-20 md:right-auto z-20 flex flex-col items-center md:items-start max-w-full md:max-w-xl lg:max-w-2xl"
         variants={fadeIn}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 1, delay: 0.2 }}
       >
+        {/* Pill Image - Desktop Only */}
         <motion.div
           variants={bounceVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
+          className="hidden lg:block"
         >
           <Image
             src="/assets/pill2.png"
             alt="pill2"
             width={160}
             height={160}
-            className="hidden md:block"
           />
         </motion.div>
-        <div className="text-left md:text-justify max-w-xs md:max-w-2xl mt-4 md:mt-6">
-          <h4 className="text-2xl md:text-3xl font-bold">
+        <div className="text-center md:text-left w-full px-2 md:px-0">
+          <h4 className="text-xl sm:text-2xl md:text-3xl font-bold">
             <span className="text-primary">OUR </span>
             <span className="text-[var(--color-zyre-red)]">VISION</span>
           </h4>
-          <p className="text-primary text-sm md:text-base mt-4">{vision}</p>
+          <p className="text-gray-700 text-xs sm:text-sm md:text-base mt-3 md:mt-4 leading-relaxed">{vision}</p>
         </div>
       </motion.div>
     </div>

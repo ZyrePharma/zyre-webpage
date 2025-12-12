@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from './components/Navbar';
 import FooterWrapper from './components/FooterWrapper';
+import ScrollToHash from './components/ScrollToHash';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <ScrollToHash />
         <Navbar />
         <main className="pt-[120px] bg-white">{children}</main>
         <FooterWrapper />

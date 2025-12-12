@@ -37,11 +37,10 @@ const ArticlesSection = ({ blogPosts, categories }: ArticlesSectionProps) => {
                         className="text-center"
                     >
                         <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-                            Our Articles
+                            News and Updates
                         </h2>
                         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                            Explore our collection of insightful articles covering pharmaceutical innovation,
-                            industry trends, regulatory updates, and healthcare advancements.
+                            Stay informed with the latest news and updates from the pharmaceutical industry.
                         </p>
                     </motion.div>
                 </div>
@@ -55,8 +54,8 @@ const ArticlesSection = ({ blogPosts, categories }: ArticlesSectionProps) => {
                             <button
                                 key={category}
                                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category === 'All'
-                                        ? 'bg-primary text-white'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                    ? 'bg-primary text-white'
+                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                     }`}
                             >
                                 {category}

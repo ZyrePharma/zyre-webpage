@@ -99,7 +99,7 @@ const Slider = ({ products: propProducts }: SliderProps) => {
                 </div>
               </div>
 
-              <div className="w-full md:w-6/12 relative">
+              <div className="w-full md:w-6/12 relative p-4">
                 <div className="mb-8">
                   <h2 className="text-3xl font-bold text-primary">
                     {currentProduct.brandName}

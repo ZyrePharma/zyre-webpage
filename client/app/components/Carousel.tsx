@@ -156,7 +156,7 @@ const Carousel = ({ images: propImages }: CarouselProps) => {
   }
 
   return (
-    <div className="relative w-full h-screen bg-white py-6 md:py-10 lg:py-14 overflow-hidden flex flex-col">
+    <div suppressHydrationWarning className="relative w-full h-screen bg-white py-6 md:py-10 lg:py-14 overflow-hidden flex flex-col">
       <div className="text-center mb-6 md:mb-10 lg:mb-12 max-w-3xl mx-auto px-4">
         <h2 className="text-xl md:text-2xl lg:text-4xl font-bold mb-2 md:mb-4">
           <span className="text-primary">FROM </span>
